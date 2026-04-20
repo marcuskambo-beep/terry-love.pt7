@@ -2,147 +2,75 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cosmic Love Portal</title>
   <style>
     body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
       background: black;
       color: white;
       text-align: center;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
     }
-
-    /* Starry background */
-    .stars {
-      position: fixed;
-      width: 100%;
-      height: 100%;
-      background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
-      animation: moveStars 60s linear infinite;
-      z-index: -1;
+    h1 {
+      margin-top: 40px;
+      font-size: 28px;
+      color: #fff;
+      text-shadow: 0 0 10px pink;
     }
-
-    @keyframes moveStars {
-      from { background-position: 0 0; }
-      to { background-position: 10000px 10000px; }
-    }
-
-    h1 { font-size: 2rem; margin-bottom: 15px; }
-
-    .big-photo {
-      width: 80%;
-      max-width: 400px;
-      height: auto;
-      border-radius: 20px;
-      box-shadow: 0 0 30px #ff66cc;
+    .terry-photo {
+      display: block;
       margin: 20px auto;
-      animation: pulseGlow 3s infinite;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 30px pink;
     }
-
-    @keyframes pulseGlow {
-      0% { box-shadow: 0 0 15px #ff66cc; }
-      50% { box-shadow: 0 0 40px #ff99ff; }
-      100% { box-shadow: 0 0 15px #ff66cc; }
-    }
-
-    .buttons { margin: 20px; }
-
-    button {
-      background: #ff66cc;
+    .button {
+      background: hotpink;
       border: none;
-      padding: 12px 25px;
+      padding: 12px 24px;
       margin: 10px;
-      border-radius: 30px;
-      font-size: 1rem;
-      color: white;
+      font-size: 18px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: transform 0.3s, background 0.3s;
+      color: white;
+      box-shadow: 0 0 15px pink;
     }
-
-    button:hover { transform: scale(1.1); background: #ff99ff; }
-
-    .message { margin-top: 20px; font-size: 1.4rem; min-height: 40px; }
-
-    /* Sparkle animation */
-    .sparkle {
-      animation: sparkle 1.5s infinite;
-      background: linear-gradient(90deg, #fff, #ff66cc, #ff99ff, #fff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    @keyframes sparkle {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 1.5rem; }
-      button { font-size: 0.9rem; padding: 10px 20px; }
-      .big-photo { width: 90%; }
+    .footer {
+      margin-top: 40px;
+      font-size: 20px;
+      color: pink;
     }
   </style>
 </head>
 <body>
-  <div class="stars"></div>
-
   <h1>Will you step into our cosmic love? ✨❤️</h1>
-  <img src="images/her.jpg" alt="Terry" class="big-photo">
 
-  <div class="buttons">
-    <button id="yesBtn">Yes ❤️</button>
-    <button id="noBtn">No 🤧</button>
-  </div>
+  <!-- Terry's photo -->
+  <img src="images/her.jpg" alt="Terry" class="terry-photo">
 
-  <div class="message" id="messageBox"></div>
+  <!-- Buttons -->
+  <button class="button yes">Yes ❤️</button>
+  <button class="button no">No 😝</button>
 
-  <!-- Romantic music -->
-  <audio id="loveSong" src="audio/glamorous.mp3"></audio>
+  <!-- Footer message -->
+  <div class="footer">✨ Terry, you are my galaxy forever 🤍</div>
 
   <script>
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
-    const messageBox = document.getElementById("messageBox");
-    const loveSong = document.getElementById("loveSong");
+    // Yes button effect
+    document.querySelector(".yes").addEventListener("click", function() {
+      alert("✨ Terry, you are my galaxy forever 🤍");
+    });
 
-    yesBtn.onclick = () => {
-      let countdown = 3;
-      messageBox.innerHTML = "⏳ Opening the galaxy in " + countdown + "...";
-
-      const timer = setInterval(() => {
-        countdown--;
-        if (countdown > 0) {
-          messageBox.innerHTML = "⏳ Opening the galaxy in " + countdown + "...";
-        } else {
-          clearInterval(timer);
-          messageBox.innerHTML = "<span class='sparkle'>✨ Terry, you are my galaxy forever 💖</span>";
-          loveSong.play();
-        }
-      }, 1000);
-    };
-
-    noBtn.onmouseover = () => {
+    // Runaway No button effect
+    const noBtn = document.querySelector(".no");
+    noBtn.addEventListener("mouseover", function() {
+      const x = Math.floor(Math.random() * window.innerWidth * 0.7);
+      const y = Math.floor(Math.random() * window.innerHeight * 0.7);
       noBtn.style.position = "absolute";
-      noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
-      noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
-    };
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
   </script>
 </body>
 </html>
-<script>
-document.querySelector("button.yes").addEventListener("click", function() {
-  alert("✨ Terry, you are my galaxy forever 🤍");
-});
-
-document.querySelector("button.no").addEventListener("click", function() {
-  alert("😝 You can’t escape cosmic love!");
-});
-</script>
